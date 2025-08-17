@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+  <meta charset="UTF-8">
+  <title>Mój Język Programowania</title>
+  <style>
+    body { background: #111; color: #eee; font-family: monospace; padding: 20px; }
+    textarea { width: 100%; height: 200px; background: #222; color: #0f0; padding: 10px; }
+    button { margin-top: 10px; padding: 10px 20px; background: #444; color: #fff; border: none; cursor: pointer; }
+    button:hover { background: #666; }
+    .output { background: #000; color: #0f0; padding: 10px; min-height: 100px; white-space: pre-wrap; }
+    img { max-width: 100%; margin-top: 10px; border: 2px solid #0f0; display: block; }
+    .line { margin: 5px 0; }
+  </style>
+</head>
+<body>
+  <h1>Mój język programowania – edytor</h1>
+  <textarea id="code">// wpisz tu swój kod np.
+// sudo//text-Witaj w moim języku-/CRR
+// sudo//foto-https://upload.wikimedia.org/wikipedia/commons/3/3f/Fronalpstock_big.jpg-/CRR
+  </textarea>
+  <br>
+  <button onclick="runCode()">Uruchom</button>
+  <h2>Wynik:</h2>
+  <div id="output" class="output"></div>
+
+  <script>
+    function interpretMyLang(code) {
+      const lines = code.split("\n");
+      let result = "";
+
+      for (let line of lines) {
+        line = line.trim();
+
+        // foto
+        const fotoRegex = /^sudo\/\/foto-(.+?)-\/CRR$/;
+        if (fotoRegex.test(line)) {
+          const url = line.match(fotoRegex)[1].trim();
+          result += `<div class="line"><img src="${url}" alt="Obrazek"></div>`;
+          continue;
+        }
+
+        // text
+        const textRegex = /^sudo\/\/text-(.+?)-\/CRR$/;
+        if (textRegex.test(line)) {
+          const txt = line.match(textRegex)[1].trim();
+          result += `<div class="line">${txt}</div>`;
+          continue;
+        }
+
+        // fallback
+        if (line.length > 0) {
+          result += `<div class="line">Nie rozumiem tego gówna: ${line}</div>`;
+        }
+      }
+      return result;
+    }
+
+    function runCode() {
+      const code = document.getElementById("code").value;
+      const output = interpretMyLang(code);
+      document.getElementById("output").innerHTML = output;
+    }
+  </script>
+</body>
+</html>
